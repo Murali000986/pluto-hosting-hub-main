@@ -1,0 +1,25 @@
+# PlutoCloud Sitemap
+# Generated: 2026-03-14
+
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /admin/
+
+# Priority crawlers
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# Sitemap location
+Sitemap: https://plutocloud.in/sitemap.xml

@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 187 72% 47%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 220 70% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 270 60% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 187 72% 47%;
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --cyan-glow: 187 72% 47%;
+    --blue-glow: 217 91% 60%;
+    --purple-glow: 270 60% 55%;
+    --green-glow: 142 71% 45%;
+    --discord: 235 86% 65%;
+
+    --glass-bg: 0 0% 100% / 0.03;
+    --glass-border: 0 0% 100% / 0.08;
+    --glass-hover: 0 0% 100% / 0.12;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    cursor: none !important;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    cursor: none !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--muted)); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(0 0% 20%); }
+
+/* Reveal animation */
+.reveal-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-element.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glass card */
+.glass-card {
+  background: hsla(var(--glass-bg));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsla(var(--glass-border));
+  position: relative;
+  overflow: hidden;
+}
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, hsla(0 0% 100% / 0.08) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Pricing card spotlight */
+.pricing-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    hsla(var(--cyan-glow) / 0.15),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 1;
+}
+.glass-card:hover .pricing-spotlight {
+  opacity: 1;
+}
+
+/* Shine sweep */
+.glass-card::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    hsla(0 0% 100% / 0.05) 50%,
+    transparent 55%
+  );
+  transition: all 0.6s;
+  pointer-events: none;
+  z-index: 2;
+}
+.glass-card:hover::after {
+  top: 0;
+  left: 0;
+}
+
+/* Rotating gradient border */
+@keyframes rotate-gradient {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.glass-card-popular {
+  border: 2px solid transparent;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: rotate-gradient 4s linear infinite;
+  border-image: conic-gradient(from var(--angle), hsl(var(--cyan-glow)), hsl(var(--blue-glow)), hsl(var(--accent)), hsl(var(--cyan-glow))) 1;
+}
+
+/* Tab button */
+.tab-button {
+  @apply px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300;
+  color: hsl(var(--muted-foreground));
+  background: hsla(var(--glass-bg));
+  border: 1px solid hsla(var(--glass-border));
+}
+.tab-button:hover {
+  background: hsla(var(--glass-hover));
+  color: hsl(var(--foreground));
+}
+.tab-button.active {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 0 20px hsla(var(--cyan-glow) / 0.3);
+}
+
+/* Billing toggle */
+.billing-dot {
+  @apply w-5 h-5 rounded-full transition-transform duration-300;
+  background: hsl(var(--primary));
+}
+.billing-toggle-active .billing-dot {
+  transform: translateX(28px);
+}
+
+/* Navbar */
+.navbar-scrolled {
+  background: hsla(var(--background) / 0.8) !important;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid hsla(var(--glass-border));
+}
+
+/* Glow text */
+.glow-text {
+  text-shadow: 0 0 20px hsla(var(--cyan-glow) / 0.5);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse ring */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Particle */
+@keyframes particle-float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+/* Pricing textbook card */
+.pricing-page-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Book carousel side card hover hint */
+.book-side-hint {
+  background: transparent;
+  transition: background 0.2s;
+}
+.book-side-hint:hover {
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+}
+.book-side-hint span {
+  transition: opacity 0.2s;
+}
+.book-side-hint:hover span {
+  opacity: 0.7 !important;
+}
